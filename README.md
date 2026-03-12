@@ -1,6 +1,7 @@
 # musl-builder
 
-[![Release](https://img.shields.io/github/v/release/mitsucodes/musl-builder)](https://github.com/mitsucodes/musl-builder/releases) [![Downloads](https://img.shields.io/github/downloads/mitsucodes/musl-builder/total)](https://github.com/mitsucodes/musl-builder/releases)
+[![Release](https://img.shields.io/github/v/release/mitsucodes/musl-builder)](https://github.com/mitsucodes/musl-builder/releases) 
+[![Downloads](https://img.shields.io/github/downloads/mitsucodes/musl-builder/total)](https://github.com/mitsucodes/musl-builder/releases)
 
 This project sets up a cross-compilation environment for musl in a container
 and builds the following components for three architectures.
