@@ -10,7 +10,16 @@ DDRESCUE_URL="https://ftp.gnu.org/gnu/ddrescue/ddrescue-${DDRESCUE_VERSION}.tar.
 echo "=== build ddrescue ${DDRESCUE_VERSION} ==="
 
 cd /build
-wget -q "${DDRESCUE_URL}" -O "ddrescue-${DDRESCUE_VERSION}.tar.lz"
+for i in {1..5}; do
+  echo "Downloading ddrescue archive attempt ${i}/5"
+  wget --no-check-certificate --tries=1 --timeout=30 "${DDRESCUE_URL}" -O "ddrescue-${DDRESCUE_VERSION}.tar.lz" && break
+  sleep 5
+done
+if ! lzip -t "ddrescue-${DDRESCUE_VERSION}.tar.lz" >/dev/null 2>&1; then
+  echo "ERROR: ddrescue archive is corrupted or failed verification" >&2
+  ls -lh "ddrescue-${DDRESCUE_VERSION}.tar.lz"
+  exit 5
+fi
 tar --lzip -xf "ddrescue-${DDRESCUE_VERSION}.tar.lz"
 cd "ddrescue-${DDRESCUE_VERSION}"
 

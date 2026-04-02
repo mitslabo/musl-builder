@@ -11,7 +11,16 @@ UTIL_LINUX_URL="https://github.com/util-linux/util-linux/archive/refs/tags/v${UT
 echo "=== build util-linux ${UTIL_LINUX_VERSION} ==="
 
 cd /build
-wget -q "${UTIL_LINUX_URL}" -O "util-linux-${UTIL_LINUX_VERSION}.tar.gz"
+for i in {1..5}; do
+  echo "Downloading util-linux archive attempt ${i}/5"
+  wget --no-check-certificate --tries=1 --timeout=30 "${UTIL_LINUX_URL}" -O "util-linux-${UTIL_LINUX_VERSION}.tar.gz" && break
+  sleep 5
+done
+if ! tar -tzf "util-linux-${UTIL_LINUX_VERSION}.tar.gz" >/dev/null 2>&1; then
+  echo "ERROR: util-linux archive is corrupted or failed verification" >&2
+  ls -lh "util-linux-${UTIL_LINUX_VERSION}.tar.gz"
+  exit 5
+fi
 UTIL_SRC_DIR="util-linux-${UTIL_LINUX_VERSION}"
 tar -xzf "util-linux-${UTIL_LINUX_VERSION}.tar.gz"
 cd "${UTIL_SRC_DIR}"

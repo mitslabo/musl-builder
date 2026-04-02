@@ -34,6 +34,12 @@ Requirements:
 - Podman
 - podman compose
 
+Troubleshooting:
+
+- If build fails with SSL/TLS errors when downloading cross toolchains (e.g. `wget: certificate of 'github.com' is not trusted`), your environment may be intercepting TLS with a private CA.
+- Option 1: install the CA into the container via `ca-certificates` and `update-ca-certificates`.
+- Option 2: use the workaround in `Dockerfile` (the current project adds `wget --no-check-certificate` for this case).
+
 Build and run:
 
 ```bash
